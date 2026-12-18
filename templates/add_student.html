@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="form-container">
+        <a class="back-link" href="{{ url_for('index') }}">← Back to students</a>
+        <section class="panel">
+            <p class="eyebrow">NEW RECORD</p>
+            <h1>Add Student</h1>
+            <form method="POST" class="student-form">
+                <label for="name">Student Name</label>
+                <input id="name" type="text" name="name" placeholder="Enter student name" required>
+
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" placeholder="Enter email address" required>
+
+                <label for="course">Course</label>
+                <input id="course" type="text" name="course" placeholder="Enter course" required>
+
+                <button class="button submit-button" type="submit">Save Student</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

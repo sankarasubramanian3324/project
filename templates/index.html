@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">FLASK MINI PROJECT</p>
+                <h1>Student Management System</h1>
+                <p class="subtitle">Add and manage student records.</p>
+            </div>
+            <a class="button" href="{{ url_for('add_student') }}">+ Add Student</a>
+        </header>
+
+        <section class="panel">
+            <h2>Student List</h2>
+            {% if students %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                    {% for student in students %}
+                        <tr>
+                            <td>{{ student[0] }}</td>
+                            <td>{{ student[1] }}</td>
+                            <td>{{ student[2] }}</td>
+                            <td>{{ student[3] }}</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('delete_student', student_id=student[0]) }}" onsubmit="return confirm('Delete this student?');">
+                                    <button class="delete-button" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <p class="empty">No students added yet. Click “Add Student” to create your first record.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
